@@ -1,0 +1,52 @@
+FIR filters are used for filtering continuous data
+
+Uses FINITE number of past samples, and "taps" or coefficients in order to smooth output
+IIR filters are infinite because the output term is an average of dry and last output mean
+
+FIR filteres aim to filter within a certain range. 
+that range can be set by changing the taps.
+
+sometimes taps must be complex numbers, which is more processor heavy
+
+filter optimization strives to find most compute-efficient way of employing a filter, 
+by avoiding complex numbers and making coefficients 0/1 where possible
+                                                                                                
+not all functions are replicable with a finite number of taps. cannot have instant roll-off ___| |___
+
+
+
+
+ATTACK PLAN
+
+create signal files using python DONE
+
+load them with $readmemb or $readmemh DONE
+
+verify signal is good DONE
+
+create passthrough module with no weights DONE
+
+add x_(n-1), x_(n-2), ... with weights DONE
+
+test on real data instead of dummy numbers DONE
+
+change whole number math to fixed point arithmetic DONE
+
+
+
+******FOR ANOTHER PROJECT*********
+
+decide on an easy to replicate filter pattern
+
+create a signal designed to be used with this filter
+
+use matlab to determine an optimal filter design
+
+implement specific filter (matlab HDL output possibly?)
+
+
+MATLAB VIDEO
+
+matlab & simulink have integrated filter design tool
+bunch of settings and optimization tools available
+includes hardware synthesis driect from matlab/simulink
